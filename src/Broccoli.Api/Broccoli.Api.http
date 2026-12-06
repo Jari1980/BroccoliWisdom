@@ -1,0 +1,6 @@
+@Broccoli.Api_HostAddress = http://localhost:5054
+
+GET {{Broccoli.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

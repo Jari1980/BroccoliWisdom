@@ -1,0 +1,5 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Broccoli.Api/Broccoli.Api.csproj" />
+  </Folder>
+</Solution>

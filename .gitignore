@@ -1,0 +1,33 @@
+# .NET
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+*.cache
+
+# Visual Studio
+.vs/
+*.sln.docstates
+
+# JetBrains
+.idea/
+
+# Node / React
+node_modules/
+dist/
+.vite/
+npm-debug.log*
+
+# Environment and local configuration
+.env
+.env.*
+!.env.example
+local.settings.json
+
+# Build output
+publish/
+artifacts/
+
+# OS
+.DS_Store
+Thumbs.db
