@@ -3,4 +3,7 @@
     <Project Path="src/Broccoli.Api/Broccoli.Api.csproj" />
     <Project Path="src/Broccoli.Functions/Broccoli.Functions.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Broccoli.Api.Tests/Broccoli.Api.Tests.csproj" />
+  </Folder>
 </Solution>
