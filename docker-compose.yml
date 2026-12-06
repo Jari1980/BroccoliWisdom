@@ -1,0 +1,57 @@
+services:
+
+  api:
+    build:
+      context: .
+      dockerfile: src/Broccoli.Api/Dockerfile
+    container_name: broccoli-api
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:8080
+    ports:
+      - "5054:8080"
+    networks:
+      - broccoli-network
+
+  functions:
+    build:
+      context: .
+      dockerfile: src/Broccoli.Functions/Dockerfile
+    container_name: broccoli-functions
+    environment:
+      FUNCTIONS_WORKER_RUNTIME: dotnet-isolated
+      AzureWebJobsStorage: "DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=;BlobEndpoint=http://azurite:10000/devstoreaccount1;QueueEndpoint=http://azurite:10001/devstoreaccount1;TableEndpoint=http://azurite:10002/devstoreaccount1;"
+      WisdomApiUrl: http://api:8080
+    depends_on:
+      - api
+      - azurite
+    networks:
+      - broccoli-network
+
+  azurite:
+    image: mcr.microsoft.com/azure-storage/azurite
+    container_name: broccoli-azurite
+    command: azurite --blobHost 0.0.0.0 --queueHost 0.0.0.0 --tableHost 0.0.0.0
+    volumes:
+      - azurite-data:/data
+    networks:
+      - broccoli-network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: broccoli-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+    networks:
+      - broccoli-network
+
+networks:
+  broccoli-network:
+    driver: bridge
+
+volumes:
+  azurite-data:

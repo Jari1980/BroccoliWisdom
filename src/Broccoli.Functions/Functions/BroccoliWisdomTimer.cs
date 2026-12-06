@@ -1,5 +1,6 @@
 using Microsoft.Azure.Functions.Worker;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Configuration;
 
 namespace Broccoli.Functions.Functions;
 
@@ -7,13 +8,18 @@ public class BroccoliWisdomTimer
 {
     private readonly ILogger<BroccoliWisdomTimer> _logger;
     private readonly HttpClient _httpClient;
+    private readonly string _apiUrl;
 
     public BroccoliWisdomTimer(
-        ILogger<BroccoliWisdomTimer> logger,
-        IHttpClientFactory httpClientFactory)
+    ILogger<BroccoliWisdomTimer> logger,
+    IHttpClientFactory httpClientFactory,
+    IConfiguration configuration)
     {
         _logger = logger;
         _httpClient = httpClientFactory.CreateClient();
+
+        _apiUrl = configuration["WisdomApiUrl"]
+            ?? "http://localhost:5054";
     }
 
     [Function(nameof(BroccoliWisdomTimer))]
@@ -27,8 +33,8 @@ public class BroccoliWisdomTimer
         try
         {
             var response = await _httpClient.PostAsync(
-                "http://localhost:5054/api/wisdom/next",
-                null);
+    $"{_apiUrl}/api/wisdom/next",
+    null);
 
             response.EnsureSuccessStatusCode();
 
